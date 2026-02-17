@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 10 10 12;
+  --fg: 245 245 246;
+  --muted: 160 160 170;
+  --card: 16 16 20;
+  --border: 255 255 255;
+  --accent: 210 255 105;
+
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+html[data-theme='light'] {
+  --bg: 246 246 248;
+  --fg: 15 15 18;
+  --muted: 70 70 80;
+  --card: 255 255 255;
+  --accent: 120 90 255;
+  color-scheme: light;
+}
+
+::selection {
+  background: rgba(var(--accent) / 0.35);
+}
+
+/* Utility-ish globals that Tailwind doesn't cover nicely */
+.noise {
+  position: relative;
+}
+.noise::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
